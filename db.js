@@ -36,6 +36,14 @@ async function getDbConnection() {
           total_annual_savings REAL,
           created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         );
+
+        -- Ensure is_consultation column exists
+        DO $$ 
+        BEGIN 
+            IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='leads' AND column_name='is_consultation') THEN
+                ALTER TABLE leads ADD COLUMN is_consultation BOOLEAN DEFAULT FALSE;
+            END IF;
+        END $$;
       `);
     } finally {
       client.release();

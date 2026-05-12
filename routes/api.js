@@ -72,6 +72,7 @@ router.post('/summary', async (req, res) => {
 // POST /api/lead
 router.post('/lead', async (req, res) => {
   try {
+    console.log('Incoming Lead Request:', req.body);
     const { email, company, role, auditData, summary, isConsultation } = req.body;
 
     const reportId = uuidv4();
@@ -115,10 +116,11 @@ router.post('/lead', async (req, res) => {
       }
     }
 
+    console.log('Lead saved successfully:', reportId);
     res.json({ success: true, reportId });
   } catch (error) {
-    console.error('Lead Error:', error);
-    res.status(500).json({ error: 'Failed to save lead' });
+    console.error('Lead Error Full Details:', error);
+    res.status(500).json({ error: 'Failed to save lead', details: error.message });
   }
 });
 
